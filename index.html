@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aesthetic Studio | Analytics Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo">AESTHETIC<span>STUDIO</span></div>
+        <button id="btnDownload" class="accent">Export High-Res Image</button>
+    </header>
+
+    <div class="dashboard-layout">
+        <aside class="panel">
+            <h2>Adjustments</h2>
+            <div class="slider-group">
+                <label>Brightness <span class="val-display">100%</span></label>
+                <input type="range" id="brightness" min="0" max="200" value="100">
+            </div>
+            <div class="slider-group">
+                <label>Contrast <span class="val-display">100%</span></label>
+                <input type="range" id="contrast" min="0" max="200" value="100">
+            </div>
+            <div class="slider-group">
+                <label>Saturation <span class="val-display">100%</span></label>
+                <input type="range" id="saturation" min="0" max="200" value="100">
+            </div>
+
+            <h2>Preset Filters</h2>
+            <div class="filter-grid">
+                <button class="filter-btn active" data-filter="none">Normal</button>
+                <button class="filter-btn" data-filter="vintage">Vintage</button>
+                <button class="filter-btn" data-filter="noir">Noir (B&W)</button>
+                <button class="filter-btn" data-filter="cyberpunk">Cyberpunk</button>
+            </div>
+
+            <h2>Geometry Guides</h2>
+            <div class="button-group">
+                <button id="btnFlip">Mirror / Flip Image</button>
+                <button id="btnSymmetry">Toggle Symmetry Grid</button>
+            </div>
+
+            <div class="history-controls">
+                <button id="btnUndo">⟲ Undo</button>
+                <button id="btnRedo">⟳ Redo</button>
+            </div>
+        </aside>
+
+        <main class="workspace">
+            <div class="canvas-wrapper">
+                <canvas id="imageCanvas"></canvas>
+                <div class="upload-area" id="uploadPrompt">
+                    <h3>Drag & Drop Image Here</h3>
+                    <p>or click to browse</p>
+                </div>
+                <input type="file" id="imageUpload" accept="image/*">
+            </div>
+        </main>
+
+        <aside class="panel sidebar-right">
+            <h2>File Metadata</h2>
+            <div class="data-card">
+                <div class="data-row"><span>Resolution:</span> <span id="metaRes">-- x --</span></div>
+                <div class="data-row"><span>Megapixels:</span> <span id="metaMP">--</span></div>
+            </div>
+
+            <h2>Dominant Colors</h2>
+            <div class="palette-container" id="colorPalette">
+                <p class="muted">Upload image to extract</p>
+            </div>
+<h2>RGB Histogram</h2>
+<div class="histogram-container">
+    <canvas id="histogramCanvas" width="270" height="150"></canvas>
+</div>
+                <div class="stat-bar">
+                    <label>Green</label>
+                    <div class="bar-bg"><div class="bar-fill" id="barGreen" style="background: #4dff4d; width: 0%;"></div></div>
+                </div>
+                <div class="stat-bar">
+                    <label>Blue</label>
+                    <div class="bar-bg"><div class="bar-fill" id="barBlue" style="background: #4d4dff; width: 0%;"></div></div>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
